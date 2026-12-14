@@ -474,15 +474,11 @@ export function LoginPage() {
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           {HOW_IT_WORKS.map((item, i) => (
             <div key={item.title} className="h-full rounded-2xl border border-slate-200 bg-white p-5 md:p-6">
-              <div className="flex items-start gap-4">
-                <span className="font-display text-sm font-bold rounded-full w-9 h-9 flex items-center justify-center bg-primary text-white flex-shrink-0">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="font-display text-base md:text-lg font-semibold text-text-primary mb-1.5">{item.title}</h3>
-                  <p className="font-body text-sm text-text-secondary leading-relaxed">{item.description}</p>
-                </div>
-              </div>
+              <span className="font-display text-sm font-bold rounded-full w-9 h-9 flex items-center justify-center bg-primary text-white mb-4">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="font-display text-base md:text-lg font-semibold text-text-primary mb-1.5">{item.title}</h3>
+              <p className="font-body text-sm text-text-secondary leading-relaxed">{item.description}</p>
             </div>
           ))}
         </div>
