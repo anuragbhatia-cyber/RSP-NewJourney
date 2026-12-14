@@ -25,18 +25,18 @@ const stats = [
 const howItWorks = [
   {
     icon: Users,
-    title: 'Customer Scans QR',
-    description: 'Customers scan your unique QR code to instantly check their vehicle challans.',
+    title: 'Scan QR',
+    description: 'Scan unique QR code to get started instantly.',
   },
   {
     icon: TrendingUp,
-    title: 'Discover & Resolve Challans',
-    description: 'The system identifies pending challans and enables quick, secure payment and resolution in one seamless flow.',
+    title: 'Enter Vehicle Details',
+    description: 'Enter vehicle number to see all pending challans in one place.',
   },
   {
     icon: Shield,
-    title: 'You Earn Fees',
-    description: 'You earn a commission fee for every challan successfully checked and paid through your QR code.',
+    title: 'Pay Challans with Rewards',
+    description: 'Pending challans are paid securely in one seamless flow, with rewards earned on every payment.',
   },
 ]
 

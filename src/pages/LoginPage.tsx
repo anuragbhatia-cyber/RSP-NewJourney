@@ -12,9 +12,9 @@ const OTP_LENGTH = 4
 const RESEND_SECONDS = 60
 
 const HOW_IT_WORKS = [
-  { title: 'Customer Scans QR', description: 'Customers scan your unique QR code to instantly check their vehicle challans.' },
-  { title: 'Discover & Resolve Challans', description: 'The system identifies pending challans and enables quick, secure payment and resolution in one seamless flow.' },
-  { title: 'You Earn Fees', description: 'You earn a commission fee for every challan successfully checked and paid through your QR code.' },
+  { title: 'Scan QR', description: 'Scan unique QR code to get started instantly.' },
+  { title: 'Enter Vehicle Details', description: 'Enter vehicle number to see all pending challans in one place.' },
+  { title: 'Pay Challans with Rewards', description: 'Pending challans are paid securely in one seamless flow, with rewards earned on every payment.' },
 ]
 
 // Support card that expands into a mobile-number form for a call back request
