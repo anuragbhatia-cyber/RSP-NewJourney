@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "@fontsource/sora/300.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/sora/800.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+
+@theme {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --color-primary: #31AB76;
+  --color-primary-dark: #238A5E;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #232B3F;
+  --color-secondary-light: #3A4560;
+  --color-accent: #F68A19;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-destructive: #EF4444;
+  --color-info: #0EA5E9;
+  --color-bg-dark: #1B2132;
+  --color-bg-page: #F5F8F6;
+
+  --color-border: #E4E4E7;
+  --color-input: #E4E4E7;
+  --color-ring: #31AB76;
+  --color-muted: #F4F4F5;
+  --color-muted-foreground: #737373;
+
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #4B5563;
+  --color-text-light: #525C6A;
+
+  --breakpoint-xs: 480px;
+}
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  /* Consistent keyboard-focus ring across all interactive elements (WCAG 2.4.7). */
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Inputs already use ring-based focus styles in component classes. */
+
+  /* Keep browser autofill from painting inputs blue. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #F7F8FA inset;
+    -webkit-text-fill-color: var(--color-text-primary);
+    transition: background-color 9999s ease-out;
+  }
+}
+
+/* Custom animations */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  60%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@utility animate-shine {
+  animation: shine 2.8s ease-in-out infinite;
+}
+
+@utility animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+@utility animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background-size: 200% 100%;
+}
+
+@utility animate-pulse-scale {
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+@utility animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+@utility animate-slide-down {
+  animation: slide-down 0.4s ease-out forwards;
+}
+
+@utility receipt-zigzag-top {
+  --punch: 11px;
+  --tile: 28px;
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, #0000 var(--punch), #000 calc(var(--punch) + 0.5px))
+      0 0 / var(--tile) 100% repeat-x;
+  mask:
+    radial-gradient(circle at 50% 0, #0000 var(--punch), #000 calc(var(--punch) + 0.5px))
+      0 0 / var(--tile) 100% repeat-x;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Landing page only: bump text sizes slightly (~6%) for a more confident hierarchy.
+   Scoped via a single wrapper so the rest of the app is unaffected.
+   Tune the global feel by changing --t-scale below. */
+.landing-page { --t-scale: 1.0625; }
+
+.landing-page .text-sm   { font-size: calc(0.875rem * var(--t-scale)); }
+.landing-page .text-base { font-size: calc(1rem * var(--t-scale)); }
+.landing-page .text-lg   { font-size: calc(1.125rem * var(--t-scale)); }
+.landing-page .text-xl   { font-size: calc(1.25rem * var(--t-scale)); }
+.landing-page .text-2xl  { font-size: calc(1.5rem * var(--t-scale)); }
+.landing-page .text-3xl  { font-size: calc(1.875rem * var(--t-scale)); }
+.landing-page .text-4xl  { font-size: calc(2.25rem * var(--t-scale)); }
+.landing-page .text-5xl  { font-size: calc(3rem * var(--t-scale)); }
+.landing-page .text-6xl  { font-size: calc(3.75rem * var(--t-scale)); }
+
+@media (min-width: 640px) {
+  .landing-page .sm\:text-base { font-size: calc(1rem * var(--t-scale)); }
+  .landing-page .sm\:text-lg   { font-size: calc(1.125rem * var(--t-scale)); }
+  .landing-page .sm\:text-xl   { font-size: calc(1.25rem * var(--t-scale)); }
+  .landing-page .sm\:text-2xl  { font-size: calc(1.5rem * var(--t-scale)); }
+  .landing-page .sm\:text-3xl  { font-size: calc(1.875rem * var(--t-scale)); }
+  .landing-page .sm\:text-4xl  { font-size: calc(2.25rem * var(--t-scale)); }
+}
+
+@media (min-width: 768px) {
+  .landing-page .md\:text-base { font-size: calc(1rem * var(--t-scale)); }
+  .landing-page .md\:text-lg   { font-size: calc(1.125rem * var(--t-scale)); }
+  .landing-page .md\:text-xl   { font-size: calc(1.25rem * var(--t-scale)); }
+  .landing-page .md\:text-2xl  { font-size: calc(1.5rem * var(--t-scale)); }
+  .landing-page .md\:text-3xl  { font-size: calc(1.875rem * var(--t-scale)); }
+  .landing-page .md\:text-4xl  { font-size: calc(2.25rem * var(--t-scale)); }
+  .landing-page .md\:text-5xl  { font-size: calc(3rem * var(--t-scale)); }
+  .landing-page .md\:text-6xl  { font-size: calc(3.75rem * var(--t-scale)); }
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lg\:text-lg   { font-size: calc(1.125rem * var(--t-scale)); }
+  .landing-page .lg\:text-xl   { font-size: calc(1.25rem * var(--t-scale)); }
+  .landing-page .lg\:text-2xl  { font-size: calc(1.5rem * var(--t-scale)); }
+  .landing-page .lg\:text-3xl  { font-size: calc(1.875rem * var(--t-scale)); }
+  .landing-page .lg\:text-4xl  { font-size: calc(2.25rem * var(--t-scale)); }
+  .landing-page .lg\:text-5xl  { font-size: calc(3rem * var(--t-scale)); }
+  .landing-page .lg\:text-6xl  { font-size: calc(3.75rem * var(--t-scale)); }
+}
+
+/* Respect users who request reduced motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Soften all four edges of an image so it melts into its background. */
+.fade-edges {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 88%, transparent);
+  mask-composite: intersect;
+}
