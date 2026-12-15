@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams, useNavigate } from 'react-router'
-import { Check, CircleCheck, ArrowRight, X, Coins, FileWarning, Gavel, Inbox, Upload, FileText, Loader2, Info, Hourglass, BadgeCheck, LayoutGrid, Clock, CircleCheckBig, Search, CalendarDays, MapPin, Gift, Copy, type LucideIcon } from 'lucide-react'
+import { Check, CircleCheck, ArrowRight, X, Coins, FileWarning, Gavel, Inbox, Upload, FileText, Loader2, Info, Hourglass, BadgeCheck, LayoutGrid, Clock, CircleCheckBig, Search, CalendarDays, MapPin, Copy, type LucideIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { useModalA11y } from '@/hooks/useModalA11y'
@@ -358,8 +358,9 @@ export function StatusPage() {
                 </p>
                 <button
                   onClick={() => setShowChangeVehicleModal(true)}
-                  className="absolute top-5 right-5 sm:top-6 sm:right-6 px-4 py-2 rounded-full bg-white text-xs sm:text-sm font-semibold text-blue-700 hover:bg-blue-50 transition-colors whitespace-nowrap"
+                  className="absolute top-5 right-5 sm:top-6 sm:right-6 inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-white text-xs sm:text-sm font-bold text-blue-700 shadow-[0_6px_20px_rgba(0,0,0,0.35)] hover:bg-blue-50 hover:shadow-[0_8px_28px_rgba(0,0,0,0.45)] transition-all whitespace-nowrap"
                 >
+                  <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   Check Another Vehicle
                 </button>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -541,14 +542,6 @@ export function StatusPage() {
                 {/* Pledge & checkout bar */}
                 {state !== 'loading' && (
                   <div className="sticky bottom-4 z-40 flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-2xl border border-slate-200 shadow-lg px-5 py-4">
-                    <div className="flex items-center gap-3 sm:pr-6 sm:border-r border-slate-200">
-                      <span className="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center flex-shrink-0">
-                        <Gift className="w-7 h-7 text-orange-500" />
-                      </span>
-                      <div>
-                        <p className="font-semibold text-lg sm:text-xl text-slate-900 leading-tight">10-Day Express<br />Resolution</p>
-                      </div>
-                    </div>
                     <div className="flex-1 flex items-center justify-between gap-4">
                       <div>
                         <p className="text-sm text-slate-500">Total Challan Amount</p>
@@ -922,7 +915,7 @@ export function StatusPage() {
               Before you continue
             </h3>
             <p className="text-sm text-text-secondary leading-relaxed">
-              ChallanPay is an independent challan assistance platform and is not a government website or entity. I
+              Road Smart Partner is an independent challan assistance platform and is not a government website or entity. I
               acknowledge that the services are privately provided and voluntarily choose to avail them.
             </p>
             <button
