@@ -53,13 +53,10 @@ export function Header() {
       <nav className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between h-20">
         {/* Logo */}
         <Link to={isRSPPage ? '/road-smart-partners' : '/'} className="flex-shrink-0 flex items-center">
-          <img src="/images/logo.png" alt="ChallanPay" className="h-5 sm:h-6 md:h-8 w-auto" />
+          <img src="/images/logo.png" alt="ChallanPay" className="h-6 sm:h-7 md:h-10 w-auto" />
+          <span aria-hidden className="mx-3 md:mx-5 h-10 md:h-14 w-px bg-gray-300" />
+          <img src="/images/rsp-authorised-logo.webp" alt="Authorised Road Smart Partner" className="h-10 md:h-14 w-auto" />
         </Link>
-
-        {/* Partner lockup — centered on desktop */}
-        <div className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
-          <img src="/images/rsp-logo.webp" alt="Road Smart Partner Logo" className="h-6 sm:h-7 md:h-10 w-auto" />
-        </div>
 
         {/* Desktop Nav Links */}
         <ul className="hidden md:flex items-center gap-6">
@@ -271,11 +268,10 @@ export function Header() {
             className="flex-shrink-0 flex items-center"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <img src="/images/logo.png" alt="ChallanPay" className="h-5 sm:h-6 w-auto" />
+            <img src="/images/logo.png" alt="ChallanPay" className="h-6 sm:h-7 w-auto" />
+            <span aria-hidden className="mx-3 h-10 w-px bg-gray-300" />
+            <img src="/images/rsp-authorised-logo.webp" alt="Authorised Road Smart Partner" className="h-10 w-auto" />
           </Link>
-          <div className="flex items-center">
-            <img src="/images/rsp-logo.webp" alt="Road Smart Partner Logo" className="h-6 sm:h-7 w-auto" />
-          </div>
           <button
             className="p-3 min-w-11 min-h-11 rounded-lg hover:bg-gray-50 transition-colors flex items-center justify-center"
             onClick={() => setIsMobileMenuOpen(false)}

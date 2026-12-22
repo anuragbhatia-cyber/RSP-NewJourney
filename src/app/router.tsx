@@ -89,6 +89,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <LoginPage /> },
       { path: 'institute', element: <LoginPage variant="institute" /> },
+      { path: 'petrolpump', element: <LoginPage variant="petrolpump" /> },
       { path: 'blogs', element: withSuspense(BlogsPage) },
       { path: 'news', element: withSuspense(NewsPage) },
       { path: 'faq', element: withSuspense(FAQPage) },

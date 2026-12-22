@@ -149,7 +149,28 @@ function Field({ id, label, icon, prefix, error, inputProps }: FieldProps) {
   )
 }
 
-export function LoginPage({ variant = 'rsp' }: { variant?: 'rsp' | 'institute' }) {
+type LoginVariant = 'rsp' | 'institute' | 'petrolpump'
+
+const BANNERS: Record<LoginVariant, { src: string; alt: string; position: string }> = {
+  rsp: {
+    src: '/images/rsp-login-banner.webp',
+    alt: 'A ChallanPay QR standee on a shop counter for customers to scan and pay challans',
+    position: 'object-center',
+  },
+  institute: {
+    src: '/images/institute-login-banner.webp',
+    alt: 'An employee scanning a ChallanPay QR poster in an office to check challans',
+    position: 'object-center',
+  },
+  petrolpump: {
+    src: '/images/petrolpump-login-banner.webp',
+    alt: 'A petrol pump attendant pointing a customer to a standee at the counter',
+    position: 'object-bottom',
+  },
+}
+
+export function LoginPage({ variant = 'rsp' }: { variant?: LoginVariant }) {
+  const banner = BANNERS[variant]
   const { partnerId: savedPartnerId, loginPartner, setUser, setVehicleNumber } = useUserStore()
   const resetForNewCheck = useChallanStore((s) => s.resetForNewCheck)
   const navigate = useNavigate()
@@ -273,30 +294,26 @@ export function LoginPage({ variant = 'rsp' }: { variant?: 'rsp' | 'institute' }
       <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-20 xl:px-28 py-6 lg:py-10">
       {/* One card: artwork on the left, the challan check on the right */}
       <div className="max-w-[1120px] mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white rounded-[28px] border border-slate-200 shadow-sm overflow-hidden">
-      {/* Banner panel — the form sets the card height; the image fills it, cropped from the top so the logos stay visible */}
-      {variant === 'institute' ? (
-        <div className="relative bg-black aspect-[4/3] md:aspect-auto">
-          <img
-            src="/images/institute-login-banner.webp"
-            alt="An employee scanning a ChallanPay QR poster in an office to check challans"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          {/* Logo lockup over the dark ceiling; white versions so they read on the photo */}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-center gap-4 sm:gap-6 pt-6 sm:pt-10 pb-12 bg-gradient-to-b from-black/70 to-transparent">
-            <img src="/images/logo-footer.png" alt="ChallanPay" className="h-9 sm:h-12 w-auto" />
-            <span aria-hidden className="h-10 sm:h-14 w-px bg-white/60" />
+      {/* Banner panel — the form sets the card height; the image fills it */}
+      <div className="relative bg-black aspect-[4/3] md:aspect-auto">
+        <img
+          src={banner.src}
+          alt={banner.alt}
+          className={cn('absolute inset-0 w-full h-full object-cover', banner.position)}
+        />
+        {variant === 'institute' && (
+          /* India Accelerator logo over the dark ceiling; white so it reads on the photo */
+          <div className="absolute inset-x-0 top-0 flex items-center px-6 sm:px-10 pt-6 sm:pt-10 pb-12 bg-gradient-to-b from-black/70 to-transparent">
             <img src="/images/india-accelerator.webp" alt="India Accelerator" className="h-10 sm:h-14 w-auto brightness-0 invert" />
           </div>
-        </div>
-      ) : (
-        <div className="relative bg-black aspect-[1076/985] md:aspect-auto">
-          <img
-            src="/images/rsp-login-banner.webp"
-            alt="ChallanPay Authorised Road Smart Partner advising a customer who is checking challans on their phone"
-            className="absolute inset-0 w-full h-full object-cover object-top"
-          />
-        </div>
-      )}
+        )}
+        {variant === 'petrolpump' && (
+          /* IndianOil logo on a white chip so its navy wordmark reads on the dark canopy */
+          <div className="absolute left-6 sm:left-10 top-6 sm:top-10 rounded-xl bg-white p-2 shadow-lg">
+            <img src="/images/indianoil-logo.webp" alt="IndianOil" className="h-12 sm:h-16 w-auto" />
+          </div>
+        )}
+      </div>
 
       {/* Challan check */}
       <div className="flex flex-col justify-center p-6 sm:p-8 lg:px-10 lg:py-8">
