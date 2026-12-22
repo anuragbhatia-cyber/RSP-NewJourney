@@ -88,6 +88,7 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, element: <LoginPage /> },
+      { path: 'institute', element: <LoginPage variant="institute" /> },
       { path: 'blogs', element: withSuspense(BlogsPage) },
       { path: 'news', element: withSuspense(NewsPage) },
       { path: 'faq', element: withSuspense(FAQPage) },

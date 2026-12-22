@@ -149,7 +149,7 @@ function Field({ id, label, icon, prefix, error, inputProps }: FieldProps) {
   )
 }
 
-export function LoginPage() {
+export function LoginPage({ variant = 'rsp' }: { variant?: 'rsp' | 'institute' }) {
   const { partnerId: savedPartnerId, loginPartner, setUser, setVehicleNumber } = useUserStore()
   const resetForNewCheck = useChallanStore((s) => s.resetForNewCheck)
   const navigate = useNavigate()
@@ -273,14 +273,30 @@ export function LoginPage() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-20 xl:px-28 py-6 lg:py-10">
       {/* One card: artwork on the left, the challan check on the right */}
       <div className="max-w-[1120px] mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white rounded-[28px] border border-slate-200 shadow-sm overflow-hidden">
-      {/* Illustration panel — shown whole, pinned to the bottom; the fill matches the artwork's sky */}
-      <div className="flex items-end bg-gradient-to-b from-[#B9D8FB] to-[#C6E0FC]">
-        <img
-          src="/images/rsp-login-panel-qr.png"
-          alt="A driver scanning a QR code on their phone to view challan details"
-          className="w-full h-auto [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
-        />
-      </div>
+      {/* Banner panel — the form sets the card height; the image fills it, cropped from the top so the logos stay visible */}
+      {variant === 'institute' ? (
+        <div className="relative bg-black aspect-[4/3] md:aspect-auto">
+          <img
+            src="/images/institute-login-banner.webp"
+            alt="An employee scanning a ChallanPay QR poster in an office to check challans"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          {/* Logo lockup over the dark ceiling; white versions so they read on the photo */}
+          <div className="absolute inset-x-0 top-0 flex items-center justify-center gap-4 sm:gap-6 pt-6 sm:pt-10 pb-12 bg-gradient-to-b from-black/70 to-transparent">
+            <img src="/images/logo-footer.png" alt="ChallanPay" className="h-9 sm:h-12 w-auto" />
+            <span aria-hidden className="h-10 sm:h-14 w-px bg-white/60" />
+            <img src="/images/india-accelerator.webp" alt="India Accelerator" className="h-10 sm:h-14 w-auto brightness-0 invert" />
+          </div>
+        </div>
+      ) : (
+        <div className="relative bg-black aspect-[1076/985] md:aspect-auto">
+          <img
+            src="/images/rsp-login-banner.webp"
+            alt="ChallanPay Authorised Road Smart Partner advising a customer who is checking challans on their phone"
+            className="absolute inset-0 w-full h-full object-cover object-top"
+          />
+        </div>
+      )}
 
       {/* Challan check */}
       <div className="flex flex-col justify-center p-6 sm:p-8 lg:px-10 lg:py-8">
@@ -461,7 +477,11 @@ export function LoginPage() {
         <span className="font-body text-xs font-semibold uppercase tracking-wider text-slate-500">
           Backed by
         </span>
-        <img src="/images/meity-startup-hub.png" alt="MeitY Startup Hub" className="h-12 w-auto" />
+        <img src="/images/meity-startup-hub.png" alt="MeitY Startup Hub" className="h-14 w-auto" />
+        <span aria-hidden className="h-12 w-px bg-slate-300" />
+        <span className="font-body text-sm font-semibold leading-snug text-slate-600 max-w-[200px]">
+          Ministry of Electronics and Information Technology
+        </span>
       </div>
       </div>
       </div>
