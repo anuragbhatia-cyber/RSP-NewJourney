@@ -35,8 +35,8 @@ const howItWorks = [
   },
   {
     icon: Shield,
-    title: 'Pay Challans with Rewards',
-    description: 'Pending challans are paid securely in one seamless flow, with rewards earned on every payment.',
+    title: 'Settle Challans Easily',
+    description: 'Pending challans are paid securely in one seamless flow.',
   },
 ]
 

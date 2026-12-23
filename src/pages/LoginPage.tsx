@@ -14,7 +14,7 @@ const RESEND_SECONDS = 60
 const HOW_IT_WORKS = [
   { title: 'Scan QR', description: 'Scan unique QR code to get started instantly.' },
   { title: 'Enter Vehicle Details', description: 'Enter vehicle number to see all pending challans in one place.' },
-  { title: 'Pay Challans with Rewards', description: 'Pending challans are paid securely in one seamless flow, with rewards earned on every payment.' },
+  { title: 'Settle Challans Easily', description: 'Pending challans are paid securely in one seamless flow.' },
 ]
 
 // Support card that expands into a mobile-number form for a call back request
