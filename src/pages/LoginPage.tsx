@@ -490,15 +490,26 @@ export function LoginPage({ variant = 'rsp' }: { variant?: LoginVariant }) {
 
       </motion.form>
 
-      <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-4">
-        <span className="font-body text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Backed by
-        </span>
-        <img src="/images/meity-startup-hub.png" alt="MeitY Startup Hub" className="h-14 w-auto" />
-        <span aria-hidden className="h-12 w-px bg-slate-300" />
-        <span className="font-body text-sm font-semibold leading-snug text-slate-600 max-w-[200px]">
-          Ministry of Electronics and Information Technology
-        </span>
+      <div className="mt-6 pt-6 pb-2 border-t border-slate-100">
+        <div className="flex items-center justify-center gap-6">
+          <span className="font-body text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Backed by
+          </span>
+          <img src="/images/meity-startup-hub-trimmed.png" alt="MeitY Startup Hub" className="h-12 w-auto" />
+        </div>
+        <div className="mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="flex w-max animate-scroll-left hover:[animation-play-state:paused]">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="font-display text-xs font-semibold text-slate-600 whitespace-nowrap px-8">
+                    Ministry of Electronics and Information Technology Startup Hub
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
       </div>
       </div>
