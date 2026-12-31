@@ -293,7 +293,7 @@ export function LoginPage({ variant = 'rsp' }: { variant?: LoginVariant }) {
     <section className="w-full bg-[#F6F8FC] md:min-h-[calc(100vh-5rem)]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-20 xl:px-28 py-6 lg:py-10">
       {/* One card: artwork on the left, the challan check on the right */}
-      <div className="max-w-[1120px] mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white rounded-[28px] border border-slate-200 shadow-sm overflow-hidden">
+      <div className="max-w-[1120px] mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white rounded-[28px] border border-slate-200 shadow-sm overflow-hidden">
       {/* Banner panel — the form sets the card height; the image fills it */}
       <div className="relative bg-black h-56 sm:h-72 md:h-auto">
         <img
